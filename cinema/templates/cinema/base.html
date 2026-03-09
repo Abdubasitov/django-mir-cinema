@@ -1,0 +1,118 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{% block title %}Кинотеатр Мир — Официальный сайт{% endblock %}</title>
+		<link rel="stylesheet" href="{% static 'css/style.css' %}" />
+		{% block extra_css %}{% endblock %}
+		<link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml" />
+	</head>
+	<body>
+		<div class="bg-lines">
+			<span></span><span></span><span></span><span></span><span></span>
+			<span></span><span></span><span></span><span></span><span></span>
+		</div>
+
+		<nav class="navbar">
+			<a href="{% url 'index' %}" class="logo">
+				<div class="logo-icon">🎬</div>
+				<span class="logo-text">КИН<span>О</span>МИР</span>
+			</a>
+			<ul class="nav-links">
+				<li><a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}class="active"{% endif %}>Главная</a></li>
+				<li><a href="{% url 'afisha' %}" {% if request.resolver_match.url_name == 'afisha' %}class="active"{% endif %}>Афиша</a></li>
+				<li><a href="{% url 'schedule' %}" {% if request.resolver_match.url_name == 'schedule' %}class="active"{% endif %}>Расписание</a></li>
+				<li><a href="{% url 'promo' %}" {% if request.resolver_match.url_name == 'promo' %}class="active"{% endif %}>Акции</a></li>
+				<li><a href="{% url 'contacts' %}" {% if request.resolver_match.url_name == 'contacts' %}class="active"{% endif %}>Контакты</a></li>
+			</ul>
+			<div class="nav-actions">
+				<a href="{% url 'afisha' %}" class="btn btn-primary btn-sm">🎟 Купить билет</a>
+				<button class="hamburger" aria-label="Меню">
+					<span></span><span></span><span></span>
+				</button>
+			</div>
+		</nav>
+
+		<div class="mobile-menu">
+			<a href="{% url 'index' %}">Главная</a>
+			<a href="{% url 'afisha' %}">Афиша</a>
+			<a href="{% url 'schedule' %}">Расписание</a>
+			<a href="{% url 'promo' %}">Акции</a>
+			<a href="{% url 'contacts' %}">Контакты</a>
+			<a style="text-align: center" href="{% url 'afisha' %}" class="btn btn-primary mt-3 button-mobile">🎟 Купить билет</a>
+		</div>
+
+		{% block content %}{% endblock %}
+
+		<footer class="footer">
+			<div class="container">
+				<div class="footer-grid">
+					<div class="footer-brand">
+						<div class="logo">
+							<div class="logo-icon">🎬</div>
+							<span class="logo-text">КИН<span>О</span>МИР</span>
+						</div>
+						<p>{{ config.about_text }}</p>
+						<div class="footer-social">
+							{% if config.instagram_url %}
+							<a href="{{ config.instagram_url }}" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/instagram.svg' %}" alt="Instagram"/></a>
+							{% else %}
+							<a href="#" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/instagram.svg' %}" alt="Instagram"/></a>
+							{% endif %}
+							{% if config.facebook_url %}
+							<a href="{{ config.facebook_url }}" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/facebook.svg' %}" alt="Facebook"/></a>
+							{% else %}
+							<a href="#" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/facebook.svg' %}" alt="Facebook"/></a>
+							{% endif %}
+							{% if config.telegram_url %}
+							<a href="{{ config.telegram_url }}" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/telegram.svg' %}" alt="Telegram"/></a>
+							{% else %}
+							<a href="#" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/telegram.svg' %}" alt="Telegram"/></a>
+							{% endif %}
+						</div>
+					</div>
+					<div class="footer-col">
+						<div class="footer-title">Навигация</div>
+						<ul class="footer-links">
+							<li><a href="{% url 'index' %}">Главная</a></li>
+							<li><a href="{% url 'afisha' %}">Афиша</a></li>
+							<li><a href="{% url 'schedule' %}">Расписание</a></li>
+							<li><a href="{% url 'promo' %}">Акции</a></li>
+							<li><a href="{% url 'contacts' %}">Контакты</a></li>
+						</ul>
+					</div>
+					<div class="footer-col">
+						<div class="footer-title">Информация</div>
+						<ul class="footer-links">
+							<li><a href="#">О кинотеатре</a></li>
+							<li><a href="#">Залы и оборудование</a></li>
+							<li><a href="#">Правила посещения</a></li>
+							<li><a href="#">Возврат билетов</a></li>
+							<li><a href="#">Реклама в кино</a></li>
+						</ul>
+					</div>
+					<div class="footer-col">
+						<div class="footer-title">Контакты</div>
+						<ul class="footer-links">
+							<li><a href="#">📍 {{ config.address }}</a></li>
+							<li><a href="tel:{{ config.phone }}">📞 {{ config.phone }}</a></li>
+							<li><a href="mailto:{{ config.email }}">✉️ {{ config.email }}</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="footer-bottom">
+					<span>© 2025 {{ config.name }}. Все права защищены.</span>
+					<div class="flex gap-2">
+						<a href="#">Политика конфиденциальности</a>
+						<a href="#">Публичная оферта</a>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<script src="{% static 'js/main.js' %}"></script>
+		{% block extra_js %}{% endblock %}
+	</body>
+</html>

@@ -1,0 +1,17 @@
+[
+  {"model": "cinema.film_genres", "pk": 1, "fields": {"film": 1, "genre": 1}},
+  {"model": "cinema.film_genres", "pk": 2, "fields": {"film": 1, "genre": 2}},
+  {"model": "cinema.film_genres", "pk": 3, "fields": {"film": 2, "genre": 2}},
+  {"model": "cinema.film_genres", "pk": 4, "fields": {"film": 2, "genre": 4}},
+  {"model": "cinema.film_genres", "pk": 5, "fields": {"film": 3, "genre": 3}},
+  {"model": "cinema.film_genres", "pk": 6, "fields": {"film": 3, "genre": 5}},
+  {"model": "cinema.film_genres", "pk": 7, "fields": {"film": 4, "genre": 3}},
+  {"model": "cinema.film_genres", "pk": 8, "fields": {"film": 5, "genre": 3}},
+  {"model": "cinema.film_genres", "pk": 9, "fields": {"film": 5, "genre": 2}},
+  {"model": "cinema.film_genres", "pk": 10, "fields": {"film": 6, "genre": 6}},
+  {"model": "cinema.film_genres", "pk": 11, "fields": {"film": 7, "genre": 3}},
+  {"model": "cinema.film_genres", "pk": 12, "fields": {"film": 7, "genre": 7}},
+  {"model": "cinema.film_genres", "pk": 13, "fields": {"film": 8, "genre": 3}},
+  {"model": "cinema.film_genres", "pk": 14, "fields": {"film": 9, "genre": 8}},
+  {"model": "cinema.film_genres", "pk": 15, "fields": {"film": 9, "genre": 2}}
+]

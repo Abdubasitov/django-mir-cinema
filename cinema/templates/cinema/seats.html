@@ -1,0 +1,135 @@
+{% extends "cinema/base.html" %}
+{% load static cinema_tags %}
+
+{% block title %}Выбор мест — Кинотеатр Мир{% endblock %}
+
+{% block content %}
+<div class="page-banner">
+	<div class="page-banner-content">
+		{% if screening %}
+		<h1>{{ screening.film.title }}</h1>
+		<p>{{ screening.get_date_str }} &nbsp;·&nbsp; {{ screening.get_time_str }} &nbsp;·&nbsp; {{ screening.hall.name }}</p>
+		{% else %}
+		<h1>Выбор мест</h1>
+		<p>Выберите удобное место</p>
+		{% endif %}
+	</div>
+</div>
+
+<section class="section">
+	<div class="container" style="max-width: 800px;">
+		{% if screening %}
+		<!-- Screen -->
+		<div style="text-align: center; margin-bottom: 3rem;">
+			<div style="background: linear-gradient(180deg, rgba(220,38,38,0.5) 0%, transparent 100%); height: 40px; border-radius: 50%; margin: 0 5rem 0.5rem; border: 2px solid rgba(220,38,38,0.5);"></div>
+			<span style="font-size: 0.75rem; color: var(--gray); letter-spacing: 0.2em; text-transform: uppercase;">ЭКРАН</span>
+		</div>
+
+		<!-- Seat grid -->
+		<div id="seat-grid" style="margin-bottom: 2rem;">
+			{% for row in screening.hall.rows|make_range %}
+			<div style="display: flex; justify-content: center; gap: 0.4rem; margin-bottom: 0.4rem; align-items: center;">
+				<span style="width: 1.5rem; font-size: 0.7rem; color: var(--gray); text-align: right; flex-shrink: 0;">{{ row|add:1 }}</span>
+				{% for seat in screening.hall.seats_per_row|make_range %}
+				<button
+					onclick="toggleSeat(this)"
+					data-row="{{ row|add:1 }}"
+					data-seat="{{ seat|add:1 }}"
+					style="width: 28px; height: 28px; border-radius: 4px; border: 1px solid var(--dark-border);
+					       background: var(--dark-card); cursor: pointer; transition: all 0.15s; font-size: 0.6rem; color: var(--gray);"
+					title="Ряд {{ row|add:1 }}, место {{ seat|add:1 }}"
+				></button>
+				{% endfor %}
+			</div>
+			{% endfor %}
+		</div>
+
+		<!-- Legend -->
+		<div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; font-size: 0.8rem; color: var(--gray);">
+			<div style="display: flex; align-items: center; gap: 0.4rem;">
+				<div style="width: 20px; height: 20px; border-radius: 4px; background: var(--dark-card); border: 1px solid var(--dark-border);"></div>
+				Свободно
+			</div>
+			<div style="display: flex; align-items: center; gap: 0.4rem;">
+				<div style="width: 20px; height: 20px; border-radius: 4px; background: rgba(220,38,38,0.7); border: 1px solid var(--red);"></div>
+				Выбрано
+			</div>
+			<div style="display: flex; align-items: center; gap: 0.4rem;">
+				<div style="width: 20px; height: 20px; border-radius: 4px; background: rgba(100,100,100,0.3); border: 1px solid rgba(100,100,100,0.5);"></div>
+				Занято
+			</div>
+		</div>
+
+		<!-- Booking summary -->
+		<div id="booking-panel" style="background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: var(--radius); padding: 1.5rem; display: none;">
+			<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+				<div>
+					<div style="font-size: 0.85rem; color: var(--gray);">Выбрано мест: <span id="seat-count">0</span></div>
+					<div style="font-family: var(--font-display); font-size: 1.5rem; margin-top: 0.25rem;">
+						Итого: <span id="total-price">0</span> сом
+					</div>
+					<div id="selected-seats" style="font-size: 0.8rem; color: var(--gray); margin-top: 0.25rem;"></div>
+				</div>
+				<a href="{% url 'index' %}" class="btn btn-primary">Перейти к оплате →</a>
+			</div>
+		</div>
+		{% else %}
+		<div style="text-align: center; padding: 4rem; color: var(--gray)">
+			<p>Выберите сеанс из <a href="{% url 'schedule' %}" style="color: var(--red)">расписания</a></p>
+		</div>
+		{% endif %}
+	</div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{% if screening %}
+<script>
+const PRICE = {{ screening.price|floatformat:0 }};
+let selectedSeats = [];
+
+// Randomly mark some seats as taken
+document.querySelectorAll('#seat-grid button').forEach(btn => {
+	if (Math.random() < 0.3) {
+		btn.style.background = 'rgba(100,100,100,0.3)';
+		btn.style.borderColor = 'rgba(100,100,100,0.5)';
+		btn.disabled = true;
+	}
+});
+
+function toggleSeat(btn) {
+	const key = btn.dataset.row + '-' + btn.dataset.seat;
+	const idx = selectedSeats.indexOf(key);
+	if (idx >= 0) {
+		selectedSeats.splice(idx, 1);
+		btn.style.background = 'var(--dark-card)';
+		btn.style.borderColor = 'var(--dark-border)';
+	} else {
+		selectedSeats.push(key);
+		btn.style.background = 'rgba(220,38,38,0.7)';
+		btn.style.borderColor = 'var(--red)';
+	}
+	updatePanel();
+}
+
+function updatePanel() {
+	const panel = document.getElementById('booking-panel');
+	const count = document.getElementById('seat-count');
+	const total = document.getElementById('total-price');
+	const seatsEl = document.getElementById('selected-seats');
+
+	if (selectedSeats.length > 0) {
+		panel.style.display = 'block';
+		count.textContent = selectedSeats.length;
+		total.textContent = selectedSeats.length * PRICE;
+		seatsEl.textContent = 'Места: ' + selectedSeats.map(s => {
+			const [r, seat] = s.split('-');
+			return `ряд ${r}, м.${seat}`;
+		}).join('; ');
+	} else {
+		panel.style.display = 'none';
+	}
+}
+</script>
+{% endif %}
+{% endblock %}

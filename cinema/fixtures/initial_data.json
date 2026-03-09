@@ -1,0 +1,332 @@
+[
+  {
+    "model": "cinema.genre",
+    "pk": 1,
+    "fields": {"name": "Драма", "slug": "drama"}
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 2,
+    "fields": {"name": "Фантастика", "slug": "fantastika"}
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 3,
+    "fields": {"name": "Боевик", "slug": "boyevik"}
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 4,
+    "fields": {"name": "Эпос", "slug": "epos"}
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 5,
+    "fields": {"name": "История", "slug": "istoriya"}
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 6,
+    "fields": {"name": "Триллер", "slug": "triller"}
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 7,
+    "fields": {"name": "Комедия", "slug": "komediya"}
+  },
+  {
+    "model": "cinema.genre",
+    "pk": 8,
+    "fields": {"name": "Хоррор", "slug": "horror"}
+  },
+  {
+    "model": "cinema.hall",
+    "pk": 1,
+    "fields": {
+      "number": 1,
+      "name": "Зал 1",
+      "hall_type": "standard",
+      "capacity": 150,
+      "rows": 10,
+      "seats_per_row": 15,
+      "description": "Стандартный зал",
+      "is_active": true
+    }
+  },
+  {
+    "model": "cinema.hall",
+    "pk": 2,
+    "fields": {
+      "number": 2,
+      "name": "Зал 2 · 3D",
+      "hall_type": "3d",
+      "capacity": 120,
+      "rows": 10,
+      "seats_per_row": 12,
+      "description": "Зал с поддержкой 3D",
+      "is_active": true
+    }
+  },
+  {
+    "model": "cinema.hall",
+    "pk": 3,
+    "fields": {
+      "number": 3,
+      "name": "Зал 3 VIP",
+      "hall_type": "vip",
+      "capacity": 60,
+      "rows": 6,
+      "seats_per_row": 10,
+      "description": "VIP-зал с повышенным комфортом",
+      "is_active": true
+    }
+  },
+  {
+    "model": "cinema.film",
+    "pk": 1,
+    "fields": {
+      "title": "Мегаполис",
+      "slug": "megapolis",
+      "description": "Грандиозный кинематографический опыт от режиссёра Фрэнсиса Форда Копполы. Архитектор мечтает построить утопический город, бросая вызов силам коррупции и разрушения.",
+      "poster": "",
+      "poster_svg": "poster1.svg",
+      "duration_minutes": 150,
+      "age_rating": "18+",
+      "language": "RU",
+      "status": "now",
+      "release_date": null,
+      "is_3d": false,
+      "is_vip": false,
+      "trailer_url": "",
+      "order": 1
+    }
+  },
+  {
+    "model": "cinema.film",
+    "pk": 2,
+    "fields": {
+      "title": "Дюна: Часть 3",
+      "slug": "duna-3",
+      "description": "Эпическое завершение трилогии. Пол Атрейдес продолжает свой путь среди звёзд, сталкиваясь с новыми угрозами.",
+      "poster": "",
+      "poster_svg": "poster2.svg",
+      "duration_minutes": 166,
+      "age_rating": "12+",
+      "language": "EN",
+      "status": "now",
+      "release_date": null,
+      "is_3d": true,
+      "is_vip": false,
+      "trailer_url": "",
+      "order": 2
+    }
+  },
+  {
+    "model": "cinema.film",
+    "pk": 3,
+    "fields": {
+      "title": "Гладиатор 2",
+      "slug": "gladiator-2",
+      "description": "Продолжение легендарного фильма. Новый герой поднимается на арену Колизея, чтобы бросить вызов тирании Рима.",
+      "poster": "",
+      "poster_svg": "poster3.svg",
+      "duration_minutes": 148,
+      "age_rating": "16+",
+      "language": "RU",
+      "status": "now",
+      "release_date": null,
+      "is_3d": false,
+      "is_vip": true,
+      "trailer_url": "",
+      "order": 3
+    }
+  },
+  {
+    "model": "cinema.film",
+    "pk": 4,
+    "fields": {
+      "title": "Фурёса",
+      "slug": "fyuryosa",
+      "description": "Предыстория легендарного персонажа из мира Безумного Макса.",
+      "poster": "",
+      "poster_svg": "poster4.svg",
+      "duration_minutes": 148,
+      "age_rating": "18+",
+      "language": "EN",
+      "status": "now",
+      "release_date": null,
+      "is_3d": false,
+      "is_vip": false,
+      "trailer_url": "",
+      "order": 4
+    }
+  },
+  {
+    "model": "cinema.film",
+    "pk": 5,
+    "fields": {
+      "title": "Веном: Последний танец",
+      "slug": "venom-last-dance",
+      "description": "Финальная часть трилогии о симбионте Веноме.",
+      "poster": "",
+      "poster_svg": "poster5.svg",
+      "duration_minutes": 109,
+      "age_rating": "16+",
+      "language": "RU",
+      "status": "now",
+      "release_date": null,
+      "is_3d": false,
+      "is_vip": false,
+      "trailer_url": "",
+      "order": 5
+    }
+  },
+  {
+    "model": "cinema.film",
+    "pk": 6,
+    "fields": {
+      "title": "Джокер: Безумие на двоих",
+      "slug": "joker-2",
+      "description": "Продолжение истории Артура Флека. Музыкальный триллер с Хоакином Фениксом и Леди Гагой.",
+      "poster": "",
+      "poster_svg": "poster5.svg",
+      "duration_minutes": 138,
+      "age_rating": "18+",
+      "language": "EN",
+      "status": "soon",
+      "release_date": "2026-03-20",
+      "is_3d": false,
+      "is_vip": false,
+      "trailer_url": "",
+      "order": 6
+    }
+  },
+  {
+    "model": "cinema.film",
+    "pk": 7,
+    "fields": {
+      "title": "Дедпул & Росомаха 2",
+      "slug": "deadpool-wolverine-2",
+      "description": "Снова вместе — самый сумасшедший дуэт марвел.",
+      "poster": "",
+      "poster_svg": "poster6.svg",
+      "duration_minutes": 127,
+      "age_rating": "18+",
+      "language": "RU",
+      "status": "soon",
+      "release_date": "2026-04-01",
+      "is_3d": false,
+      "is_vip": false,
+      "trailer_url": "",
+      "order": 7
+    }
+  },
+  {
+    "model": "cinema.film",
+    "pk": 8,
+    "fields": {
+      "title": "Агент Солт 2",
+      "slug": "salt-2",
+      "description": "Эвелин Солт возвращается в новом шпионском боевике.",
+      "poster": "",
+      "poster_svg": "poster7.svg",
+      "duration_minutes": 112,
+      "age_rating": "12+",
+      "language": "EN",
+      "status": "soon",
+      "release_date": "2026-04-15",
+      "is_3d": false,
+      "is_vip": false,
+      "trailer_url": "",
+      "order": 8
+    }
+  },
+  {
+    "model": "cinema.film",
+    "pk": 9,
+    "fields": {
+      "title": "Чужой: Ромул",
+      "slug": "alien-romulus",
+      "description": "Новая глава легендарной хоррор-саги.",
+      "poster": "",
+      "poster_svg": "poster8.svg",
+      "duration_minutes": 119,
+      "age_rating": "18+",
+      "language": "EN",
+      "status": "soon",
+      "release_date": "2026-05-03",
+      "is_3d": false,
+      "is_vip": false,
+      "trailer_url": "",
+      "order": 9
+    }
+  },
+  {
+    "model": "cinema.promotion",
+    "pk": 1,
+    "fields": {
+      "title": "Вторник — день студента",
+      "badge": "🎓 Студентам",
+      "description": "Каждый вторник скидка 30% на все сеансы по студенческому билету.",
+      "validity_text": "До 31 декабря 2026",
+      "is_active": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "cinema.promotion",
+    "pk": 2,
+    "fields": {
+      "title": "Семья в кино",
+      "badge": "👨\u200d👩\u200d👧 Семейный",
+      "description": "4 билета по цене 3 на утренние сеансы в выходные дни.",
+      "validity_text": "Каждые выходные",
+      "is_active": true,
+      "order": 2
+    }
+  },
+  {
+    "model": "cinema.promotion",
+    "pk": 3,
+    "fields": {
+      "title": "Ночной сеанс",
+      "badge": "🌙 Ночной",
+      "description": "Сеансы после 22:00 — скидка 20%. Атмосфера особенная!",
+      "validity_text": "Пятница и суббота",
+      "is_active": true,
+      "order": 3
+    }
+  },
+  {
+    "model": "cinema.cinemaconfiguration",
+    "pk": 1,
+    "fields": {
+      "name": "Кинотеатр «Мир»",
+      "address": "ул. Токтогула 45, Манас",
+      "phone": "+996 312 123-456",
+      "email": "info@kinomirkb.kg",
+      "working_hours": "Ежедневно 09:00–01:00",
+      "instagram_url": "",
+      "facebook_url": "",
+      "telegram_url": "",
+      "about_text": "Современный кинотеатр в сердце Манаса. Три зала, VIP-зоны и лучшие премьеры мирового кино.",
+      "stat_halls": "3",
+      "stat_seats": "400+",
+      "stat_films": "15+",
+      "stat_quality": "IMAX"
+    }
+  },
+  {
+    "model": "cinema.heroslide",
+    "pk": 1,
+    "fields": {
+      "badge_text": "🎬 \u00a0 Кино в сердце города",
+      "title": "Твой мир большого кино",
+      "title_highlight": "большого",
+      "subtitle": "Три современных зала, VIP-сеансы, лучшие премьеры — всё это в кинотеатре «Мир» в самом центре Манаса.",
+      "btn_primary_text": "🎟 Купить билет",
+      "btn_secondary_text": "📅 Расписание",
+      "is_active": true
+    }
+  }
+]

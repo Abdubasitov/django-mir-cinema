@@ -1,0 +1,68 @@
+{% extends "cinema/base.html" %}
+{% load static %}
+
+{% block title %}{{ film.title }} — Кинотеатр Мир{% endblock %}
+
+{% block content %}
+<div class="page-banner">
+	<div class="page-banner-content">
+		<h1>{{ film.title }}</h1>
+		<p>{{ film.get_genres_str }}</p>
+	</div>
+</div>
+
+<section class="section">
+	<div class="container">
+		<div style="display: flex; gap: 2rem; align-items: start; flex-wrap: wrap; margin-bottom: 3rem;">
+			<img src="{{ film.get_poster_url }}" alt="{{ film.title }}"
+			     style="width: 220px; height: 310px; object-fit: cover; border-radius: 8px; border: 1px solid var(--dark-border); flex-shrink: 0;">
+			<div style="flex: 1; min-width: 250px;">
+				<div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+					<span class="tag tag-red">{{ film.age_rating }}</span>
+					{% if film.is_3d %}<span class="tag tag-gold">3D</span>{% endif %}
+					{% if film.is_vip %}<span class="tag tag-red">VIP</span>{% endif %}
+				</div>
+				<h1 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: 0.5rem;">{{ film.title }}</h1>
+				<div style="color: var(--gray); margin-bottom: 1rem; font-size: 0.9rem;">
+					{{ film.get_genres_str }} &nbsp;·&nbsp; {{ film.get_duration_display_str }} &nbsp;·&nbsp; {{ film.get_language_display }}
+				</div>
+				{% if film.description %}
+				<p style="color: var(--gray-light); line-height: 1.7; margin-bottom: 1.5rem;">{{ film.description }}</p>
+				{% endif %}
+				{% if film.trailer_url %}
+				<a href="{{ film.trailer_url }}" target="_blank" class="btn btn-outline btn-sm">▶ Смотреть трейлер</a>
+				{% endif %}
+			</div>
+		</div>
+
+		{% if screenings_by_date %}
+		<h2 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--red)">Расписание сеансов</h2>
+		{% for date, screenings in screenings_by_date.items %}
+		<div style="margin-bottom: 2rem;">
+			<div style="font-size: 0.85rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">
+				{{ date|date:"l, j E Y" }}
+			</div>
+			<div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+				{% for screening in screenings %}
+				<a href="{% url 'seats' %}?screening={{ screening.pk }}"
+				   style="display: inline-flex; align-items: center; gap: 0.5rem;
+				          background: {% if screening.hall.hall_type == 'vip' or screening.hall.hall_type == '3d' %}rgba(245,197,24,0.05){% else %}var(--dark-card){% endif %};
+				          border: 1px solid {% if screening.hall.hall_type == 'vip' or screening.hall.hall_type == '3d' %}rgba(245,197,24,0.3){% else %}var(--dark-border){% endif %};
+				          padding: 0.75rem 1.5rem; border-radius: var(--radius); color: var(--white); text-decoration: none; transition: all 0.2s;"
+				   onmouseover="this.style.borderColor='var(--red)'; this.style.background='rgba(220,38,38,0.1)';"
+				   onmouseout="this.style.borderColor='var(--dark-border)'; this.style.background='var(--dark-card)';">
+					<span style="font-family: var(--font-display); font-size: 1.3rem;">{{ screening.get_time_str }}</span>
+					<span style="font-size: 0.75rem; color: var(--gray);">{{ screening.hall.name }}<br>{{ screening.price|floatformat:0 }} сом</span>
+				</a>
+				{% endfor %}
+			</div>
+		</div>
+		{% endfor %}
+		{% else %}
+		<div style="text-align: center; padding: 3rem; color: var(--gray); background: var(--dark-card); border-radius: var(--radius); border: 1px solid var(--dark-border);">
+			<p>Ближайших сеансов нет. Проверьте позже.</p>
+		</div>
+		{% endif %}
+	</div>
+</section>
+{% endblock %}

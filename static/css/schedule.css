@@ -1,0 +1,188 @@
+/* Навигация */
+#main-navbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0.75rem 1rem;
+	background: #111;
+	color: var(--white);
+}
+
+#main-navbar .logo {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: bold;
+	font-size: 1.2rem;
+}
+
+#nav-links-list {
+	display: flex;
+	gap: 1rem;
+}
+
+.nav-links a.active {
+	color: var(--red);
+}
+
+/* Мобильное меню */
+#mobile-menu {
+	display: none; /* включается через JS */
+}
+
+/* Баннер страницы */
+#schedule-banner {
+	padding: 3rem 1rem;
+	background: #222;
+	color: var(--white);
+	text-align: center;
+}
+
+/* Date tabs */
+#date-tabs {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.date-tab {
+	padding: 0.5rem 0.75rem;
+	text-align: center;
+	border-radius: var(--radius);
+	cursor: pointer;
+	background: var(--dark-card);
+	border: 1px solid var(--dark-border);
+}
+
+.date-tab.active {
+	border-color: var(--red);
+}
+
+/* Фильтры */
+#schedule-filters {
+	display: flex;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.filter-btn {
+	padding: 0.5rem 1rem;
+	border-radius: var(--radius);
+	border: 1px solid var(--dark-border);
+	background: var(--dark-card);
+	color: var(--white);
+	cursor: pointer;
+}
+
+.filter-btn.active {
+	border-color: var(--red);
+}
+
+/* Фильмы */
+.film-group {
+	margin-bottom: 2.5rem;
+}
+
+.film-header {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.film-poster {
+	width: 50px;
+	height: 70px;
+	border-radius: var(--radius);
+	object-fit: cover;
+	border: 1px solid var(--dark-border);
+}
+
+.film-info {
+	display: flex;
+	flex-direction: column;
+}
+
+.film-title {
+	font-family: var(--font-display);
+	font-size: 1.4rem;
+}
+
+.film-details {
+	font-size: 0.8rem;
+	color: var(--gray);
+}
+
+.film-showtimes {
+	display: flex;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+}
+
+.showtime {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.6rem 1.2rem;
+	border-radius: var(--radius);
+	font-size: 0.9rem;
+	text-decoration: none;
+	transition: all 0.3s;
+}
+
+.showtime span {
+	font-size: 0.7rem;
+	color: var(--gray);
+}
+
+/* VIP / 3D стили */
+.showtime-3d {
+	background: rgba(245, 197, 24, 0.05);
+	border: 1px solid rgba(245, 197, 24, 0.3);
+}
+
+.showtime:hover {
+	border-color: var(--red);
+	color: var(--white);
+}
+
+/* Разделители */
+.divider {
+	border-top: 1px solid var(--dark-border);
+	margin: 2rem 0;
+}
+
+/* Footer */
+#main-footer {
+	background: #111;
+	color: var(--white);
+	padding: 2rem 1rem;
+}
+
+.footer-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 2rem;
+}
+
+.footer-column {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.footer-links {
+	list-style: none;
+	padding: 0;
+}
+
+.footer-links li a {
+	color: var(--white);
+	text-decoration: none;
+}
+
+.footer-bottom {
+	text-align: center;
+	margin-top: 1.5rem;
+	font-size: 0.8rem;
+	color: var(--gray);
+}

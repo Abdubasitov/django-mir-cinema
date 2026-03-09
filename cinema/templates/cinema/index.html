@@ -1,0 +1,247 @@
+{% extends "cinema/base.html" %}
+{% load static cinema_tags %}
+
+{% block title %}Кинотеатр Мир — Официальный сайт{% endblock %}
+
+{% block content %}
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="hero">
+	<div class="hero-bg"></div>
+	<div class="hero-content">
+		{% if hero %}
+		<div class="hero-badge">{{ hero.badge_text }}</div>
+		<h1>
+			{% if hero.title_highlight %}
+				{% with parts=hero.title|split:hero.title_highlight %}
+					{% if parts|length > 1 %}
+						{{ parts.0 }}<span>{{ hero.title_highlight }}</span>{{ parts.1 }}
+					{% else %}
+						{{ hero.title }}
+					{% endif %}
+				{% endwith %}
+			{% else %}
+				{{ hero.title }}
+			{% endif %}
+		</h1>
+		<p>{{ hero.subtitle }}</p>
+		<div class="hero-actions">
+			<a href="{% url 'afisha' %}" class="btn btn-primary btn-lg">{{ hero.btn_primary_text }}</a>
+			<a href="{% url 'schedule' %}" class="btn btn-outline btn-lg">{{ hero.btn_secondary_text }}</a>
+		</div>
+		{% else %}
+		<div class="hero-badge">🎬 &nbsp; Кино в сердце города</div>
+		<h1>Твой мир <span>большого</span> кино</h1>
+		<p>Три современных зала, VIP-сеансы, лучшие премьеры — всё это в кинотеатре «Мир» в самом центре Манаса.</p>
+		<div class="hero-actions">
+			<a href="{% url 'afisha' %}" class="btn btn-primary btn-lg">🎟 Купить билет</a>
+			<a href="{% url 'schedule' %}" class="btn btn-outline btn-lg">📅 Расписание</a>
+		</div>
+		{% endif %}
+		<div class="hero-stats">
+			<div class="stat-item">
+				<span class="stat-num">{{ config.stat_halls }}</span><span class="stat-label">Зала</span>
+			</div>
+			<div class="stat-item">
+				<span class="stat-num">{{ config.stat_seats }}</span><span class="stat-label">Мест</span>
+			</div>
+			<div class="stat-item">
+				<span class="stat-num">{{ config.stat_films }}</span><span class="stat-label">Фильмов</span>
+			</div>
+			<div class="stat-item">
+				<span class="stat-num">{{ config.stat_quality }}</span><span class="stat-label">Качество</span>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     СЕАНСЫ СЕГОДНЯ
+═══════════════════════════════════════════ -->
+<section class="section" style="padding-top: 3rem">
+	<div class="container">
+		<div class="section-header">
+			<h2 class="section-title">Сегодня в кино</h2>
+			<a href="{% url 'schedule' %}" class="btn btn-ghost btn-sm">Все сеансы →</a>
+		</div>
+
+		{% if films_today %}
+			{% for group in films_today %}
+			<div style="margin-bottom: 2.5rem {% if not forloop.first %}margin-top: 2rem{% endif %}">
+				<div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
+					<img
+						src="{{ group.film.get_poster_url }}"
+						alt="{{ group.film.title }}"
+						style="width: 200px; height: 280px; border-radius: 6px; object-fit: cover; border: 1px solid var(--dark-border);"
+					/>
+					<div>
+						<a href="{% url 'film_detail' group.film.slug %}" style="font-family: var(--font-display); font-size: 1.4rem;">{{ group.film.title }}</a>
+						<div style="font-size: 0.8rem; color: var(--gray)">
+							{{ group.film.get_genres_str }} &nbsp;·&nbsp; {{ group.film.get_duration_display_str }} &nbsp;·&nbsp; {{ group.film.age_rating }}
+							{% if group.film.is_3d %}&nbsp;·&nbsp; <span class="tag tag-gold" style="font-size: 0.65rem">3D</span>{% endif %}
+							{% if group.film.is_vip %}&nbsp;·&nbsp; <span class="tag tag-red" style="font-size: 0.65rem">VIP</span>{% endif %}
+						</div>
+					</div>
+				</div>
+				<div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+					{% for screening in group.screenings %}
+					<a
+						href="{% url 'seats' %}?screening={{ screening.pk }}"
+						style="display: inline-flex; align-items: center; gap: 0.5rem;
+							background: {% if screening.hall.hall_type == 'vip' %}rgba(245,197,24,0.05){% elif screening.hall.hall_type == '3d' %}rgba(245,197,24,0.05){% else %}var(--dark-card){% endif %};
+							border: 1px solid {% if screening.hall.hall_type == 'vip' or screening.hall.hall_type == '3d' %}rgba(245,197,24,0.3){% else %}var(--dark-border){% endif %};
+							padding: 0.6rem 1.2rem; border-radius: var(--radius); transition: all 0.3s; font-size: 0.9rem; color: var(--white);"
+						onmouseover="this.style.borderColor='var(--red)'"
+						onmouseout="this.style.borderColor='{% if screening.hall.hall_type == 'vip' or screening.hall.hall_type == '3d' %}rgba(245,197,24,0.3){% else %}var(--dark-border){% endif %}'"
+					>
+						<span style="font-family: var(--font-display); font-size: 1.2rem">{{ screening.get_time_str }}</span>
+						<span style="font-size: 0.7rem; color: var(--gray)">{{ screening.hall.name }}{% if screening.hall.hall_type == '3d' %} · 3D{% endif %} &nbsp; {{ screening.price|floatformat:0 }} сом</span>
+					</a>
+					{% endfor %}
+				</div>
+			</div>
+			{% if not forloop.last %}<div class="divider"></div>{% endif %}
+			{% endfor %}
+		{% else %}
+		<div style="text-align: center; padding: 3rem; color: var(--gray)">
+			<div style="font-size: 3rem; margin-bottom: 1rem">🎬</div>
+			<p>На сегодня сеансы не запланированы.</p>
+			<a href="{% url 'schedule' %}" class="btn btn-outline btn-sm" style="margin-top: 1rem">Посмотреть расписание</a>
+		</div>
+		{% endif %}
+	</div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     АФИША — В ПРОКАТЕ
+═══════════════════════════════════════════ -->
+{% if films_now %}
+<section class="section" style="background: rgba(24, 24, 24, 0.5)">
+	<div class="container">
+		<div class="section-header">
+			<h2 class="section-title">Сейчас в прокате</h2>
+			<a href="{% url 'afisha' %}" class="btn btn-ghost btn-sm">Все фильмы →</a>
+		</div>
+		<div class="films-grid">
+			{% for film in films_now %}
+			<div class="film-card animate-up">
+				<div class="film-card-poster">
+					<img src="{{ film.get_poster_url }}" alt="{{ film.title }}" />
+					<span class="film-card-age">{{ film.age_rating }}</span>
+					<span class="film-card-status status-now">В прокате</span>
+					<div class="film-card-overlay">
+						<a href="{% url 'afisha' %}" class="btn btn-primary btn-sm">Купить билет</a>
+					</div>
+				</div>
+				<div class="film-card-body">
+					<div class="film-card-title"><a href="{% url 'film_detail' film.slug %}">{{ film.title }}<a/></div>
+					<div class="film-card-genre">{{ film.get_genres_str }}</div>
+					<div class="film-card-meta">
+						<span>⏱ {{ film.get_duration_display_str }}</span>
+						<span>{{ film.get_language_display }}</span>
+					</div>
+					<a href="{% url 'film_detail' film.slug %}" class="btn btn-outline btn-sm" style="width: 100%; justify-content: center">Расписание</a>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════
+     СКОРО
+═══════════════════════════════════════════ -->
+{% if films_soon %}
+<section class="section">
+	<div class="container">
+		<div class="section-header">
+			<h2 class="section-title">Скоро в прокате</h2>
+			<a href="{% url 'afisha' %}?status=soon" class="btn btn-ghost btn-sm">Все премьеры →</a>
+		</div>
+		<div class="films-grid">
+			{% for film in films_soon %}
+			<div class="film-card animate-up">
+				<div class="film-card-poster">
+					<img src="{{ film.get_poster_url }}" alt="{{ film.title }}" />
+					<span class="film-card-age">{{ film.age_rating }}</span>
+					<span class="film-card-status status-soon">Скоро</span>
+				</div>
+				<div class="film-card-body">
+					<a href="{% url 'film_detail' film.slug %}" class="film-card-title">{{ film.title }}</a>
+					<div class="film-card-genre">{{ film.get_genres_str }}</div>
+					<div class="film-card-meta">
+						<span>⏱ {{ film.get_duration_display_str }}</span>
+						{% if film.release_date %}<span>🗓 {{ film.release_date|date:"j E" }}</span>{% endif %}
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════
+     АКЦИИ
+═══════════════════════════════════════════ -->
+{% if promotions %}
+<section class="section" style="background: rgba(24, 24, 24, 0.5)">
+	<div class="container">
+		<div class="section-header">
+			<h2 class="section-title">Акции и скидки</h2>
+			<a href="{% url 'promo' %}" class="btn btn-ghost btn-sm">Все акции →</a>
+		</div>
+		<div class="promo-grid">
+			{% for promo in promotions %}
+			<div class="promo-card animate-up">
+				<div class="promo-badge">{{ promo.badge }}</div>
+				<h3 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 0.5rem;">{{ promo.title }}</h3>
+				<p style="color: var(--gray); font-size: 0.9rem; margin-bottom: 1rem">{{ promo.description }}</p>
+				{% if promo.validity_text %}
+				<div style="font-size: 0.8rem; color: var(--gray)">
+					<span>⏰ {{ promo.validity_text }}</span>
+				</div>
+				{% endif %}
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════
+     КОНТАКТЫ КРАТКИЕ
+═══════════════════════════════════════════ -->
+<section class="section">
+	<div class="container">
+		<div class="text-center mb-4">
+			<h2 class="section-title">Как нас найти</h2>
+		</div>
+		<div class="grid-3">
+			<div class="contact-card animate-up">
+				<div class="contact-icon">📍</div>
+				<div>
+					<div class="contact-title">Адрес</div>
+					<div class="contact-value">{{ config.address }}</div>
+				</div>
+			</div>
+			<div class="contact-card animate-up">
+				<div class="contact-icon">📞</div>
+				<div>
+					<div class="contact-title">Телефон</div>
+					<div class="contact-value">{{ config.phone }}</div>
+				</div>
+			</div>
+			<div class="contact-card animate-up">
+				<div class="contact-icon">🕐</div>
+				<div>
+					<div class="contact-title">Режим работы</div>
+					<div class="contact-value">{{ config.working_hours }}</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}

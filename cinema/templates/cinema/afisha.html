@@ -1,0 +1,82 @@
+{% extends "cinema/base.html" %}
+{% load static %}
+
+{% block title %}Афиша — Кинотеатр Мир{% endblock %}
+
+{% block content %}
+<div class="page-banner">
+	<div class="page-banner-content">
+		<h1>Афиша</h1>
+		<p>Все фильмы в прокате и скоро</p>
+	</div>
+</div>
+
+<section class="section">
+	<div class="container">
+		<!-- Filters -->
+		<div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; align-items: center;">
+			<div style="display: flex; gap: 0.5rem;">
+				<a href="{% url 'afisha' %}?status=all{% if genre_filter %}&genre={{ genre_filter }}{% endif %}"
+				   class="btn {% if status_filter == 'all' %}btn-primary{% else %}btn-outline{% endif %} btn-sm">Все</a>
+				<a href="{% url 'afisha' %}?status=now{% if genre_filter %}&genre={{ genre_filter }}{% endif %}"
+				   class="btn {% if status_filter == 'now' %}btn-primary{% else %}btn-outline{% endif %} btn-sm">В прокате</a>
+				<a href="{% url 'afisha' %}?status=soon{% if genre_filter %}&genre={{ genre_filter }}{% endif %}"
+				   class="btn {% if status_filter == 'soon' %}btn-primary{% else %}btn-outline{% endif %} btn-sm">Скоро</a>
+			</div>
+			{% if genres %}
+			<div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+				<a href="{% url 'afisha' %}?status={{ status_filter }}"
+				   class="btn {% if not genre_filter %}btn-ghost{% else %}btn-outline{% endif %} btn-sm">Все жанры</a>
+				{% for genre in genres %}
+				<a href="{% url 'afisha' %}?status={{ status_filter }}&genre={{ genre.slug }}"
+				   class="btn {% if genre_filter == genre.slug %}btn-ghost{% else %}btn-outline{% endif %} btn-sm">{{ genre.name }}</a>
+				{% endfor %}
+			</div>
+			{% endif %}
+		</div>
+
+		{% if films %}
+		<div class="films-grid">
+			{% for film in films %}
+			<div class="film-card animate-up">
+				<div class="film-card-poster">
+					<img src="{{ film.get_poster_url }}" alt="{{ film.title }}" />
+					<span class="film-card-age">{{ film.age_rating }}</span>
+					{% if film.status == 'now' %}
+					<span class="film-card-status status-now">В прокате</span>
+					{% else %}
+					<span class="film-card-status status-soon">Скоро</span>
+					{% endif %}
+					{% if film.status == 'now' %}
+					<div class="film-card-overlay">
+						<a href="{% url 'film_detail' film.slug %}" class="btn btn-primary btn-sm">Купить билет</a>
+					</div>
+					{% endif %}
+				</div>
+				<div class="film-card-body">
+					<div class="film-card-title">{{ film.title }}</div>
+					<div class="film-card-genre">{{ film.get_genres_str }}</div>
+					<div class="film-card-meta">
+						<span>⏱ {{ film.get_duration_display_str }}</span>
+						{% if film.status == 'now' %}
+						<span>{{ film.get_language_display }}</span>
+						{% elif film.release_date %}
+						<span>🗓 {{ film.release_date|date:"j E" }}</span>
+						{% endif %}
+					</div>
+					{% if film.status == 'now' %}
+					<a href="{% url 'film_detail' film.slug %}" class="btn btn-outline btn-sm" style="width: 100%; justify-content: center">Расписание</a>
+					{% endif %}
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+		{% else %}
+		<div style="text-align: center; padding: 4rem; color: var(--gray)">
+			<div style="font-size: 4rem; margin-bottom: 1rem">🎬</div>
+			<p>Фильмы не найдены</p>
+		</div>
+		{% endif %}
+	</div>
+</section>
+{% endblock %}

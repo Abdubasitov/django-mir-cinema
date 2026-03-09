@@ -1,0 +1,39 @@
+{% extends "cinema/base.html" %}
+{% load static %}
+
+{% block title %}Акции — Кинотеатр Мир{% endblock %}
+
+{% block content %}
+<div class="page-banner">
+	<div class="page-banner-content">
+		<h1>Акции и скидки</h1>
+		<p>Специальные предложения для наших гостей</p>
+	</div>
+</div>
+
+<section class="section">
+	<div class="container">
+		{% if promotions %}
+		<div class="promo-grid">
+			{% for promo in promotions %}
+			<div class="promo-card animate-up">
+				<div class="promo-badge">{{ promo.badge }}</div>
+				<h3 style="font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 0.75rem;">{{ promo.title }}</h3>
+				<p style="color: var(--gray); font-size: 0.95rem; margin-bottom: 1.25rem; line-height: 1.6;">{{ promo.description }}</p>
+				{% if promo.validity_text %}
+				<div style="font-size: 0.85rem; color: var(--gray); border-top: 1px solid var(--dark-border); padding-top: 1rem; margin-top: auto;">
+					<span>⏰ {{ promo.validity_text }}</span>
+				</div>
+				{% endif %}
+			</div>
+			{% endfor %}
+		</div>
+		{% else %}
+		<div style="text-align: center; padding: 4rem; color: var(--gray)">
+			<div style="font-size: 4rem; margin-bottom: 1rem">🎉</div>
+			<p>Акции скоро появятся</p>
+		</div>
+		{% endif %}
+	</div>
+</section>
+{% endblock %}
