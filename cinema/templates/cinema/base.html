@@ -1,11 +1,12 @@
 {% load static %}
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{% block title %}Кинотеатр Мир — Официальный сайт{% endblock %}</title>
 		<link rel="stylesheet" href="{% static 'css/style.css' %}" />
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 		{% block extra_css %}{% endblock %}
 		<link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml" />
 	</head>
@@ -17,7 +18,7 @@
 
 		<nav class="navbar">
 			<a href="{% url 'index' %}" class="logo">
-				<div class="logo-icon">🎬</div>
+				<div class="logo-icon"><i class="bi bi-camera-reels-fill"></i></div>
 				<span class="logo-text">КИН<span>О</span>МИР</span>
 			</a>
 			<ul class="nav-links">
@@ -28,7 +29,11 @@
 				<li><a href="{% url 'contacts' %}" {% if request.resolver_match.url_name == 'contacts' %}class="active"{% endif %}>Контакты</a></li>
 			</ul>
 			<div class="nav-actions">
-				<a href="{% url 'afisha' %}" class="btn btn-primary btn-sm">🎟 Купить билет</a>
+				<button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+					<i class="bi bi-moon-fill toggle-icon toggle-icon-moon"></i>
+					<i class="bi bi-sun-fill toggle-icon toggle-icon-sun"></i>
+				</button>
+				<a href="{% url 'afisha' %}" class="btn btn-primary btn-sm"><i class="bi bi-ticket-perforated-fill"></i> Купить билет</a>
 				<button class="hamburger" aria-label="Меню">
 					<span></span><span></span><span></span>
 				</button>
@@ -41,7 +46,7 @@
 			<a href="{% url 'schedule' %}">Расписание</a>
 			<a href="{% url 'promo' %}">Акции</a>
 			<a href="{% url 'contacts' %}">Контакты</a>
-			<a style="text-align: center" href="{% url 'afisha' %}" class="btn btn-primary mt-3 button-mobile">🎟 Купить билет</a>
+			<a style="text-align: center" href="{% url 'afisha' %}" class="btn btn-primary mt-3 button-mobile"><i class="bi bi-ticket-perforated-fill"></i> Купить билет</a>
 		</div>
 
 		{% block content %}{% endblock %}
@@ -51,25 +56,25 @@
 				<div class="footer-grid">
 					<div class="footer-brand">
 						<div class="logo">
-							<div class="logo-icon">🎬</div>
+							<div class="logo-icon"><i class="bi bi-camera-reels-fill"></i></div>
 							<span class="logo-text">КИН<span>О</span>МИР</span>
 						</div>
 						<p>{{ config.about_text }}</p>
 						<div class="footer-social">
 							{% if config.instagram_url %}
-							<a href="{{ config.instagram_url }}" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/instagram.svg' %}" alt="Instagram"/></a>
+							<a href="{{ config.instagram_url }}" class="social-btn"><i class="bi bi-instagram"></i></a>
 							{% else %}
-							<a href="#" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/instagram.svg' %}" alt="Instagram"/></a>
+							<a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
 							{% endif %}
 							{% if config.facebook_url %}
-							<a href="{{ config.facebook_url }}" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/facebook.svg' %}" alt="Facebook"/></a>
+							<a href="{{ config.facebook_url }}" class="social-btn"><i class="bi bi-facebook"></i></a>
 							{% else %}
-							<a href="#" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/facebook.svg' %}" alt="Facebook"/></a>
+							<a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
 							{% endif %}
 							{% if config.telegram_url %}
-							<a href="{{ config.telegram_url }}" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/telegram.svg' %}" alt="Telegram"/></a>
+							<a href="{{ config.telegram_url }}" class="social-btn"><i class="bi bi-telegram"></i></a>
 							{% else %}
-							<a href="#" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/telegram.svg' %}" alt="Telegram"/></a>
+							<a href="#" class="social-btn"><i class="bi bi-telegram"></i></a>
 							{% endif %}
 						</div>
 					</div>
@@ -96,14 +101,14 @@
 					<div class="footer-col">
 						<div class="footer-title">Контакты</div>
 						<ul class="footer-links">
-							<li><a href="#">📍 {{ config.address }}</a></li>
-							<li><a href="tel:{{ config.phone }}">📞 {{ config.phone }}</a></li>
-							<li><a href="mailto:{{ config.email }}">✉️ {{ config.email }}</a></li>
+							<li><a href="#"><i class="bi bi-geo-alt-fill"></i> {{ config.address }}</a></li>
+							<li><a href="tel:{{ config.phone }}"><i class="bi bi-telephone-fill"></i> {{ config.phone }}</a></li>
+							<li><a href="mailto:{{ config.email }}"><i class="bi bi-envelope-fill"></i> {{ config.email }}</a></li>
 						</ul>
 					</div>
 				</div>
 				<div class="footer-bottom">
-					<span>© 2025 {{ config.name }}. Все права защищены.</span>
+					<span>&copy; 2025 {{ config.name }}. Все права защищены.</span>
 					<div class="flex gap-2">
 						<a href="#">Политика конфиденциальности</a>
 						<a href="#">Публичная оферта</a>
@@ -113,6 +118,17 @@
 		</footer>
 
 		<script src="{% static 'js/main.js' %}"></script>
+		<script>
+			const themeToggle = document.getElementById('themeToggle');
+			const html = document.documentElement;
+			const saved = localStorage.getItem('theme') || 'dark';
+			html.setAttribute('data-theme', saved);
+			themeToggle.addEventListener('click', () => {
+				const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+				html.setAttribute('data-theme', next);
+				localStorage.setItem('theme', next);
+			});
+		</script>
 		{% block extra_js %}{% endblock %}
 	</body>
 </html>

@@ -83,7 +83,7 @@
 						{% if film.status == 'now' %}
 						<span>{{ film.get_language_display }}</span>
 						{% elif film.release_date %}
-						<span>🗓 {{ film.release_date|date:"j E" }}</span>
+						<span><i class="bi bi-calendar3"></i> {{ film.release_date|date:"j E" }}</span>
 						{% endif %}
 					</div>
 					{% if film.status == 'now' %}
@@ -100,7 +100,7 @@
 		</div>
 		{% else %}
 		<div style="text-align: center; padding: 4rem; color: var(--gray)">
-			<div style="font-size: 4rem; margin-bottom: 1rem">🎬</div>
+			<div style="font-size: 4rem; margin-bottom: 1rem"><i class="bi bi-camera-reels-fill"></i></div>
 			<p>Фильмы не найдены</p>
 		</div>
 		{% endif %}
