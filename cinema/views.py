@@ -1,3 +1,5 @@
+import datetime
+
 from django.shortcuts import render, get_object_or_404
 from django.utils import timezone
 from .models import Film, Screening, Promotion, CinemaConfiguration, HeroSlide, Hall, Genre
@@ -13,9 +15,12 @@ def index(request):
     config = CinemaConfiguration.get_config()
     hero = HeroSlide.objects.filter(is_active=True).first()
 
-    today = timezone.now().date()
+    now = timezone.now()
+    today = now.date()
+
     today_screenings = Screening.objects.filter(
         start_time__date=today,
+        start_time__gte=now,  # только будущие сеансы
         is_active=True
     ).select_related('film', 'hall').order_by('start_time')
 
@@ -74,10 +79,11 @@ def film_detail(request, slug):
     config = CinemaConfiguration.get_config()
     film = get_object_or_404(Film, slug=slug)
 
-    today = timezone.now().date()
+    now = timezone.now()
+
     screenings = Screening.objects.filter(
         film=film,
-        start_time__date__gte=today,
+        start_time__gte=now,  # только будущие сеансы
         is_active=True
     ).select_related('hall').order_by('start_time')
 
@@ -98,24 +104,31 @@ def film_detail(request, slug):
 
 def schedule(request):
     config = CinemaConfiguration.get_config()
-    today = timezone.now().date()
+    now = timezone.now()
+    today = now.date()
     selected_date_str = request.GET.get('date', today.strftime('%Y-%m-%d'))
 
     try:
-        from datetime import date
         y, m, d = selected_date_str.split('-')
-        selected_date = date(int(y), int(m), int(d))
+        selected_date = datetime.date(int(y), int(m), int(d))
     except Exception:
         selected_date = today
 
-    # Build 7-day date range
-    import datetime
     date_range = [today + datetime.timedelta(days=i) for i in range(7)]
 
-    screenings = Screening.objects.filter(
-        start_time__date=selected_date,
-        is_active=True
-    ).select_related('film', 'hall').order_by('start_time')
+    if selected_date == today:
+        # Сегодня — скрывать прошедшие сеансы
+        screenings = Screening.objects.filter(
+            start_time__date=selected_date,
+            start_time__gte=now,
+            is_active=True
+        ).select_related('film', 'hall').order_by('start_time')
+    else:
+        # Другие дни — показывать все
+        screenings = Screening.objects.filter(
+            start_time__date=selected_date,
+            is_active=True
+        ).select_related('film', 'hall').order_by('start_time')
 
     # Group by film
     films_schedule = {}
@@ -142,15 +155,25 @@ def promo(request):
         'promotions': promotions,
     })
 
-
 def contacts(request):
     config = CinemaConfiguration.get_config()
     halls = Hall.objects.filter(is_active=True).order_by('number')
+    hero = HeroSlide.objects.filter(is_active=True).first()
+
+    hero_title_before = ''
+    hero_title_after = ''
+    if hero and hero.title_highlight and hero.title_highlight in hero.title:
+        parts = hero.title.split(hero.title_highlight, 1)
+        hero_title_before = parts[0]
+        hero_title_after = parts[1]
+
     return render(request, 'cinema/contacts.html', {
         'config': config,
         'halls': halls,
+        'hero': hero,
+        'hero_title_before': hero_title_before,
+        'hero_title_after': hero_title_after,
     })
-
 
 def seats(request):
     config = CinemaConfiguration.get_config()

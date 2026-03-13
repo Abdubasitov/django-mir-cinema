@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.contrib import admin
 from django.utils.html import format_html
 from django.utils import timezone
@@ -15,13 +17,18 @@ class GenreAdmin(ModelAdmin):
 
 class ScreeningInline(TabularInline):
     model = Screening
-    extra = 3           # 3 пустых строки — удобно добавлять несколько сразу
+    extra = 3
     max_num = 50
     fields = ['hall', 'start_time', 'price', 'is_active']
     verbose_name = "Сеанс"
     verbose_name_plural = "Сеансы (кнопка «Добавить ещё» внизу)"
     ordering = ['start_time']
     show_change_link = True
+
+    def get_queryset(self, request):
+        """Скрывать сеансы, время которых уже прошло"""
+        qs = super().get_queryset(request)
+        return qs.filter(start_time__gte=timezone.now())
 
 
 @admin.register(Film)
@@ -69,7 +76,7 @@ class FilmAdmin(ModelAdmin):
 
     @display(description="Сеансов")
     def screenings_count(self, obj):
-        count = obj.screenings.filter(is_active=True).count()
+        count = obj.screenings.filter(is_active=True, start_time__gte=timezone.now()).count()
         if count:
             return format_html(
                 '<span style="background:rgba(220,38,38,0.15);color:#dc2626;'
@@ -116,6 +123,11 @@ class ScreeningAdmin(ModelAdmin):
             "fields": ("film", "hall", "start_time", "price", "is_active"),
         }),
     )
+
+    def get_queryset(self, request):
+        """Показывать только будущие сеансы"""
+        qs = super().get_queryset(request)
+        return qs.filter(start_time__gte=timezone.now())
 
     @display(description="Фильм")
     def film_title(self, obj):

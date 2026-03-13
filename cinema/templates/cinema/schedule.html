@@ -31,35 +31,37 @@
 
 		{% if films_schedule %}
 			{% for group in films_schedule %}
-			<div style="margin-bottom: 2.5rem">
+			<div style="margin-bottom: 2.5rem {% if not forloop.first %}margin-top: 2rem{% endif %}">
 				<div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
 					<img
 						src="{{ group.film.get_poster_url }}"
 						alt="{{ group.film.title }}"
-						style="width: 80px; height: 112px; border-radius: 6px; object-fit: cover; border: 1px solid var(--dark-border);"
+						style="width: 200px; height: 280px; border-radius: 6px; object-fit: cover; border: 1px solid var(--dark-border);"
 					/>
 					<div>
-						<div style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.25rem">
-							<a href="{% url 'film_detail' group.film.slug %}" style="color: var(--white); text-decoration: none;">{{ group.film.title }}</a>
-						</div>
+						<a href="{% url 'film_detail' group.film.slug %}" style="font-family: var(--font-display); font-size: 1.4rem;">{{ group.film.title }}</a>
 						<div style="font-size: 0.8rem; color: var(--gray)">
 							{{ group.film.get_genres_str }} &nbsp;·&nbsp; {{ group.film.get_duration_display_str }} &nbsp;·&nbsp; {{ group.film.age_rating }}
-						</div>
-						<div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem;">
-							{% for screening in group.screenings %}
-							<a href="{% url 'seats' %}?screening={{ screening.pk }}"
-							   style="display: inline-flex; align-items: center; gap: 0.5rem;
-							          background: {% if screening.hall.hall_type == 'vip' or screening.hall.hall_type == '3d' %}rgba(245,197,24,0.05){% else %}var(--dark-card){% endif %};
-							          border: 1px solid {% if screening.hall.hall_type == 'vip' or screening.hall.hall_type == '3d' %}rgba(245,197,24,0.3){% else %}var(--dark-border){% endif %};
-							          padding: 0.6rem 1.2rem; border-radius: var(--radius); font-size: 0.9rem; color: var(--white);"
-							   onmouseover="this.style.borderColor='var(--red)'"
-							   onmouseout="this.style.borderColor='var(--dark-border)'">
-								<span style="font-family: var(--font-display); font-size: 1.2rem">{{ screening.get_time_str }}</span>
-								<span style="font-size: 0.7rem; color: var(--gray)">{{ screening.hall.name }} &nbsp; {{ screening.price|floatformat:0 }} сом</span>
-							</a>
-							{% endfor %}
+							{% if group.film.is_3d %}&nbsp;·&nbsp; <span class="tag tag-gold" style="font-size: 0.65rem">3D</span>{% endif %}
+							{% if group.film.is_vip %}&nbsp;·&nbsp; <span class="tag tag-red" style="font-size: 0.65rem">VIP</span>{% endif %}
 						</div>
 					</div>
+				</div>
+				<div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+					{% for screening in group.screenings %}
+					<a
+						href="{% url 'seats' %}?screening={{ screening.pk }}"
+						style="display: inline-flex; align-items: center; gap: 0.5rem;
+							background: {% if screening.hall.hall_type == 'vip' %}rgba(245,197,24,0.05){% elif screening.hall.hall_type == '3d' %}rgba(245,197,24,0.05){% else %}var(--dark-card){% endif %};
+							border: 1px solid {% if screening.hall.hall_type == 'vip' or screening.hall.hall_type == '3d' %}rgba(245,197,24,0.3){% else %}var(--dark-border){% endif %};
+							padding: 0.6rem 1.2rem; border-radius: var(--radius); transition: all 0.3s; font-size: 0.9rem; color: var(--white);"
+						onmouseover="this.style.borderColor='var(--red)'"
+						onmouseout="this.style.borderColor='{% if screening.hall.hall_type == 'vip' or screening.hall.hall_type == '3d' %}rgba(245,197,24,0.3){% else %}var(--dark-border){% endif %}'"
+					>
+						<span style="font-family: var(--font-display); font-size: 1.2rem">{{ screening.get_time_str }}</span>
+						<span style="font-size: 0.7rem; color: var(--gray)">{{ screening.hall.name }}{% if screening.hall.hall_type == '3d' %} · 3D{% endif %} &nbsp; {{ screening.price|floatformat:0 }} сом</span>
+					</a>
+					{% endfor %}
 				</div>
 			</div>
 			{% if not forloop.last %}<div class="divider"></div>{% endif %}

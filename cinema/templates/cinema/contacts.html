@@ -1,20 +1,93 @@
-{% extends "cinema/base.html" %}
-{% load static %}
-
-{% block title %}Контакты — Кинотеатр Мир{% endblock %}
-
-{% block extra_css %}
+{% extends "cinema/base.html" %} {% load static %} {% block title %}Контакты —
+Кинотеатр Мир{% endblock %} {% block extra_css %}
 <style>
-.contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
-.hours-table { width: 100%; }
-.hours-row { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--dark-border); font-size: 0.9rem; }
-.hours-row:last-child { border-bottom: none; }
-.hours-day { color: var(--gray); }
-@media (max-width: 768px) { .contacts-grid { grid-template-columns: 1fr; } }
+	.contacts-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+		margin-bottom: 3rem;
+	}
+	.hours-table {
+		width: 100%;
+	}
+	.hours-row {
+		display: flex;
+		justify-content: space-between;
+		padding: 0.6rem 0;
+		border-bottom: 1px solid var(--dark-border);
+		font-size: 0.9rem;
+	}
+	.hours-row:last-child {
+		border-bottom: none;
+	}
+	.hours-day {
+		color: var(--gray);
+	}
+	@media (max-width: 768px) {
+		.contacts-grid {
+			grid-template-columns: 1fr;
+		}
+	}
 </style>
-{% endblock %}
+{% endblock %} {% block content %}
 
-{% block content %}
+<section class="hero">
+	<div class="hero-bg"></div>
+	<div class="hero-content">
+		{% if hero %}
+		<div class="hero-badge">{{ hero.badge_text }}</div>
+		<h1>
+			{% if hero.title_highlight %} {{ hero_title_before }}<span
+				>{{ hero.title_highlight }}</span
+			>{{ hero_title_after }} {% else %} {{ hero.title }} {% endif %}
+		</h1>
+		<p>{{ hero.subtitle }}</p>
+		<div class="hero-actions">
+			<a href="{% url 'afisha' %}" class="btn btn-primary btn-lg"
+				>{{ hero.btn_primary_text }}</a
+			>
+			<a href="{% url 'schedule' %}" class="btn btn-outline btn-lg"
+				>{{ hero.btn_secondary_text }}</a
+			>
+		</div>
+		{% else %}
+		<div class="hero-badge">🎬 &nbsp; Кино в сердце города</div>
+		<h1>Твой мир <span>большого</span> кино</h1>
+		<p>
+			Три современных зала, VIP-сеансы, лучшие премьеры — всё это в кинотеатре
+			«Мир» в самом центре Манаса.
+		</p>
+		<div class="hero-actions">
+			<a href="{% url 'afisha' %}" class="btn btn-primary btn-lg"
+				>🎟 Купить билет</a
+			>
+			<a href="{% url 'schedule' %}" class="btn btn-outline btn-lg"
+				>📅 Расписание</a
+			>
+		</div>
+		{% endif %}
+
+		<div class="hero-stats">
+			<div class="stat-item">
+				<span class="stat-num">{{ config.stat_halls }}</span>
+				<span class="stat-label">Зала</span>
+			</div>
+			<div class="stat-item">
+				<span class="stat-num">{{ config.stat_seats }}</span>
+				<span class="stat-label">Мест</span>
+			</div>
+			<div class="stat-item">
+				<span class="stat-num">{{ config.stat_films }}</span>
+				<span class="stat-label">Фильмов</span>
+			</div>
+			<div class="stat-item">
+				<span class="stat-num">{{ config.stat_quality }}</span>
+				<span class="stat-label">Качество</span>
+			</div>
+		</div>
+	</div>
+</section>
+
 <div class="page-banner">
 	<div class="page-banner-content">
 		<h1>Контакты</h1>
@@ -26,26 +99,77 @@
 	<div class="container">
 		<div class="contacts-grid">
 			<div>
-				<div class="card" style="padding: 2rem; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: var(--radius); margin-bottom: 1.5rem;">
-					<h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--red)">Адрес и контакты</h3>
-					<div style="display: flex; flex-direction: column; gap: 1rem;">
-						<div style="display: flex; gap: 1rem; align-items: center;">
-							<img src="{% static 'images/icon/location.svg' %}" style="width: 20px; height: 20px; flex-shrink: 0;" alt="">
+				<div
+					class="card"
+					style="
+						padding: 2rem;
+						background: var(--dark-card);
+						border: 1px solid var(--dark-border);
+						border-radius: var(--radius);
+						margin-bottom: 1.5rem;
+					"
+				>
+					<h3
+						style="
+							font-family: var(--font-display);
+							font-size: 1.3rem;
+							margin-bottom: 1.5rem;
+							color: var(--red);
+						"
+					>
+						Адрес и контакты
+					</h3>
+					<div style="display: flex; flex-direction: column; gap: 1rem">
+						<div style="display: flex; gap: 1rem; align-items: center">
+							<img
+								src="{% static 'images/icon/location.svg' %}"
+								style="width: 20px; height: 20px; flex-shrink: 0"
+								alt=""
+							/>
 							<span>{{ config.address }}</span>
 						</div>
-						<div style="display: flex; gap: 1rem; align-items: center;">
-							<img src="{% static 'images/icon/phone.svg' %}" style="width: 20px; height: 20px; flex-shrink: 0;" alt="">
-							<a href="tel:{{ config.phone }}" style="color: var(--white);">{{ config.phone }}</a>
+						<div style="display: flex; gap: 1rem; align-items: center">
+							<img
+								src="{% static 'images/icon/phone.svg' %}"
+								style="width: 20px; height: 20px; flex-shrink: 0"
+								alt=""
+							/>
+							<a href="tel:{{ config.phone }}" style="color: var(--white)"
+								>{{ config.phone }}</a
+							>
 						</div>
-						<div style="display: flex; gap: 1rem; align-items: center;">
-							<img src="{% static 'images/icon/email.svg' %}" style="width: 20px; height: 20px; flex-shrink: 0;" alt="">
-							<a href="mailto:{{ config.email }}" style="color: var(--white);">{{ config.email }}</a>
+						<div style="display: flex; gap: 1rem; align-items: center">
+							<img
+								src="{% static 'images/icon/email.svg' %}"
+								style="width: 20px; height: 20px; flex-shrink: 0"
+								alt=""
+							/>
+							<a href="mailto:{{ config.email }}" style="color: var(--white)"
+								>{{ config.email }}</a
+							>
 						</div>
 					</div>
 				</div>
 
-				<div class="card" style="padding: 2rem; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: var(--radius);">
-					<h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--red)">Режим работы</h3>
+				<div
+					class="card"
+					style="
+						padding: 2rem;
+						background: var(--dark-card);
+						border: 1px solid var(--dark-border);
+						border-radius: var(--radius);
+					"
+				>
+					<h3
+						style="
+							font-family: var(--font-display);
+							font-size: 1.3rem;
+							margin-bottom: 1.5rem;
+							color: var(--red);
+						"
+					>
+						Режим работы
+					</h3>
 					<div class="hours-table">
 						<div class="hours-row">
 							<span class="hours-day">Понедельник — Пятница</span>
@@ -61,46 +185,118 @@
 
 			<div>
 				{% if halls %}
-				<div class="card" style="padding: 2rem; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: var(--radius);">
-					<h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--red)">Наши залы</h3>
+				<div
+					class="card"
+					style="
+						padding: 2rem;
+						background: var(--dark-card);
+						border: 1px solid var(--dark-border);
+						border-radius: var(--radius);
+					"
+				>
+					<h3
+						style="
+							font-family: var(--font-display);
+							font-size: 1.3rem;
+							margin-bottom: 1.5rem;
+							color: var(--red);
+						"
+					>
+						Наши залы
+					</h3>
 					{% for hall in halls %}
-					<div style="padding: 1rem 0; border-bottom: 1px solid var(--dark-border);">
-						<div style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.25rem;">{{ hall.name }}</div>
-						<div style="font-size: 0.85rem; color: var(--gray);">
-							{{ hall.get_hall_type_display }} &nbsp;·&nbsp; {{ hall.capacity }} мест
-							{% if hall.hall_type == 'vip' %}&nbsp;·&nbsp; <span class="tag tag-gold" style="font-size: 0.65rem">VIP</span>{% endif %}
-							{% if hall.hall_type == '3d' %}&nbsp;·&nbsp; <span class="tag tag-gold" style="font-size: 0.65rem">3D</span>{% endif %}
+					<div
+						style="padding: 1rem 0; border-bottom: 1px solid var(--dark-border)"
+					>
+						<div
+							style="
+								font-family: var(--font-display);
+								font-size: 1.1rem;
+								margin-bottom: 0.25rem;
+							"
+						>
+							{{ hall.name }}
+						</div>
+						<div style="font-size: 0.85rem; color: var(--gray)">
+							{{ hall.get_hall_type_display }} &nbsp;·&nbsp; {{ hall.capacity }}
+							мест {% if hall.hall_type == 'vip' %} &nbsp;·&nbsp;
+							<span class="tag tag-gold" style="font-size: 0.65rem">VIP</span>
+							{% endif %} {% if hall.hall_type == '3d' %} &nbsp;·&nbsp;
+							<span class="tag tag-gold" style="font-size: 0.65rem">3D</span>
+							{% endif %}
 						</div>
 						{% if hall.description %}
-						<div style="font-size: 0.85rem; color: var(--gray); margin-top: 0.25rem;">{{ hall.description }}</div>
+						<div
+							style="
+								font-size: 0.85rem;
+								color: var(--gray);
+								margin-top: 0.25rem;
+							"
+						>
+							{{ hall.description }}
+						</div>
 						{% endif %}
 					</div>
 					{% endfor %}
 				</div>
 				{% endif %}
 
-				<div class="card" style="padding: 2rem; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: var(--radius); margin-top: 1.5rem;">
-					<h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--red)">Социальные сети</h3>
-					<div style="display: flex; gap: 1rem;">
-							{% if config.instagram_url %}
-							<a href="{{ config.instagram_url }}" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/instagram.svg' %}" alt="Instagram"/></a>
-							{% else %}
-							<a href="#" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/instagram.svg' %}" alt="Instagram"/></a>
-							{% endif %}
-							{% if config.facebook_url %}
-							<a href="{{ config.facebook_url }}" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/facebook.svg' %}" alt="Facebook"/></a>
-							{% else %}
-							<a href="#" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/facebook.svg' %}" alt="Facebook"/></a>
-							{% endif %}
-							{% if config.telegram_url %}
-							<a href="{{ config.telegram_url }}" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/telegram.svg' %}" alt="Telegram"/></a>
-							{% else %}
-							<a href="#" class="social-btn"><img style="width:20px;height:20px" src="{% static 'images/icon/telegram.svg' %}" alt="Telegram"/></a>
-							{% endif %}
+				<div
+					class="card"
+					style="
+						padding: 2rem;
+						background: var(--dark-card);
+						border: 1px solid var(--dark-border);
+						border-radius: var(--radius);
+						margin-top: 1.5rem;
+					"
+				>
+					<h3
+						style="
+							font-family: var(--font-display);
+							font-size: 1.3rem;
+							margin-bottom: 1.5rem;
+							color: var(--red);
+						"
+					>
+						Социальные сети
+					</h3>
+					<div style="display: flex; gap: 1rem">
+						<a
+							href="{% if config.instagram_url %}{{ config.instagram_url }}{% else %}#{% endif %}"
+							class="social-btn"
+						>
+							<img
+								style="width: 20px; height: 20px"
+								src="{% static 'images/icon/instagram.svg' %}"
+								alt="Instagram"
+							/>
+						</a>
+						<a
+							href="{% if config.facebook_url %}{{ config.facebook_url }}{% else %}#{% endif %}"
+							class="social-btn"
+						>
+							<img
+								style="width: 20px; height: 20px"
+								src="{% static 'images/icon/facebook.svg' %}"
+								alt="Facebook"
+							/>
+						</a>
+						<a
+							href="{% if config.telegram_url %}{{ config.telegram_url }}{% else %}#{% endif %}"
+							class="social-btn"
+						>
+							<img
+								style="width: 20px; height: 20px"
+								src="{% static 'images/icon/telegram.svg' %}"
+								alt="Telegram"
+							/>
+						</a>
 					</div>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
+
 {% endblock %}
