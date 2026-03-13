@@ -3,3 +3,4 @@ django-unfold>=0.40.0
 Pillow>=10.0.0
 whitenoise
 dj-database-url
+gunicorn
